@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastrear Pedido | Criativa Visual</title>
+    <meta name="description" content="Acompanhe o status de produção do seu pedido em tempo real.">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-content">
+            <div class="logo">CRIATIVA<span>VISUAL</span></div>
+            <div class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="index.html#sobre">Sobre</a>
+                <a href="index.html#expertises">Expertises</a>
+                <a href="portfolio.html">Portfólio</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="index.html#contato" class="btn-nav-zap">ORÇAMENTO RÁPIDO <i class="fas fa-bolt"></i></a>
+                <a href="rastreio.html" class="nav-track active">Rastrear Pedido <i class="fas fa-box-open"></i></a>
+            </div>
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="hero-tag">Acompanhamento em Tempo Real</span>
+                <h1>Rastreie seu <span>Pedido</span></h1>
+                <p>Digite o código do seu pedido para verificar o status atual da produção.</p>
+            </div>
+        </section>
+
+        <section class="tracking-section">
+            <div class="container">
+                <form class="tracking-form" id="tracking-form">
+                    <input type="text" id="tracking-code" placeholder="Ex: #CV-2024-889" required>
+                    <button type="submit" class="btn-gold">Buscar</button>
+                </form>
+
+                <div class="tracking-result" id="tracking-result" style="display: none;">
+                    <div class="order-header">
+                        <h3>Pedido <span id="order-id">#CV-2024-889</span></h3>
+                        <span class="status-badge">Em Produção</span>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-step completed">
+                            <div class="step-icon"><i class="fas fa-file-invoice"></i></div>
+                            <p>Pedido Recebido</p>
+                            <small>10/10/2023 14:30</small>
+                        </div>
+                        <div class="timeline-step completed">
+                            <div class="step-icon"><i class="fas fa-pencil-ruler"></i></div>
+                            <p>Arte Aprovada</p>
+                            <small>10/10/2023 16:45</small>
+                        </div>
+                        <div class="timeline-step active">
+                            <div class="step-icon"><i class="fas fa-cogs"></i></div>
+                            <p>Em Produção</p>
+                            <small>Em andamento</small>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="step-icon"><i class="fas fa-shipping-fast"></i></div>
+                            <p>Saiu para Entrega</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <div class="logo">CRIATIVA<span>VISUAL</span></div>
+                <p>Elevando marcas através de soluções gráficas inteligentes.</p>
+            </div>
+            <div class="footer-right">
+                <h4>Contato</h4>
+                <p>comercial@criativavisual.com.br</p>
+                <p><a href="rastreio.html" style="color: var(--gold); text-decoration: none; font-weight: 700; margin-top: 10px; display: inline-block;"><i class="fas fa-box-open"></i> Rastrear Meus Pedidos</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

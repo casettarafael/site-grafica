@@ -1,0 +1,270 @@
+// Inicializar Animações de Scroll
+AOS.init({
+    duration: 800,
+    once: true
+});
+
+// Efeito Navbar ao Rolar
+window.addEventListener('scroll', () => {
+    const nav = document.querySelector('#navbar');
+    if (window.scrollY > 80) {
+        nav.style.padding = '15px 0';
+        nav.style.background = '#000814';
+        nav.style.borderBottom = '1px solid rgba(255, 215, 0, 0.2)';
+    } else {
+        nav.style.padding = '25px 0';
+        nav.style.background = 'rgba(0, 8, 20, 0.9)';
+        nav.style.borderBottom = 'none';
+    }
+});
+
+// Scroll Suave Inteligente
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            window.scrollTo({
+                top: target.offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+// MENU MOBILE
+const menuBtn = document.querySelector('.mobile-menu-btn');
+const navMenu = document.querySelector('.nav-menu');
+const navLinks = document.querySelectorAll('.nav-menu a');
+
+if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        const icon = menuBtn.querySelector('i');
+        if (navMenu.classList.contains('active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+    });
+}
+
+// Fechar menu ao clicar em link
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        if (menuBtn) {
+            const icon = menuBtn.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+    });
+});
+
+// SWIPER CAROUSEL (Galeria)
+const swiper = new Swiper(".mySwiper", {
+    slidesPerView: 1,
+    spaceBetween: 30,
+    loop: true,
+    autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+    },
+    pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+    },
+    navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+    },
+    breakpoints: {
+        768: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 },
+    },
+});
+
+// FAQ INTERATIVO (Fecha um ao abrir outro)
+const details = document.querySelectorAll("details");
+details.forEach((targetDetail) => {
+    targetDetail.addEventListener("click", () => {
+        details.forEach((detail) => {
+            if (detail !== targetDetail) {
+                detail.removeAttribute("open");
+            }
+        });
+    });
+});
+
+// FORMULÁRIO DE CONTATO
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = contactForm.querySelector('button');
+        const originalText = btn.innerText;
+        
+        btn.innerText = 'Enviando...';
+        btn.style.opacity = '0.7';
+        
+        // Simulação de envio
+        setTimeout(() => {
+            btn.innerText = 'Mensagem Enviada com Sucesso!';
+            btn.style.background = '#25D366'; // Verde WhatsApp
+            contactForm.reset();
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = ''; // Volta ao gradiente original
+                btn.style.opacity = '1';
+            }, 4000);
+        }, 1500);
+    });
+}
+
+// FILTRO DE PORTFÓLIO (portfolio.html)
+const filterBtns = document.querySelectorAll('.tab-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+if (filterBtns.length > 0) {
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active class
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filterValue = btn.innerText.toLowerCase();
+
+            projectCards.forEach(card => {
+                const category = card.querySelector('span').innerText.toLowerCase();
+                
+                if (filterValue === 'todos' || category.includes(filterValue)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+}
+
+// 3D TILT EFFECT (Efeito de Inclinação)
+const tiltCards = document.querySelectorAll('.tilt-card');
+
+tiltCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = ((y - centerY) / centerY) * -5; // Max rotation deg
+        const rotateY = ((x - centerX) / centerX) * 5;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+    });
+});
+
+// DRAG & DROP FILE UPLOAD
+const dropArea = document.querySelector('.file-drop-area');
+const fileInput = document.querySelector('#file-upload');
+
+if (dropArea && fileInput) {
+    dropArea.addEventListener('click', () => fileInput.click());
+
+    dropArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropArea.classList.add('dragover');
+    });
+
+    dropArea.addEventListener('dragleave', () => {
+        dropArea.classList.remove('dragover');
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            fileInput.files = files;
+            dropArea.querySelector('p').innerHTML = `Arquivo selecionado: <span>${files[0].name}</span>`;
+        }
+    });
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length > 0) {
+            dropArea.querySelector('p').innerHTML = `Arquivo selecionado: <span>${fileInput.files[0].name}</span>`;
+        }
+    });
+}
+
+// RASTREAMENTO DE PEDIDO
+const trackingForm = document.getElementById('tracking-form');
+const trackingResult = document.getElementById('tracking-result');
+
+if (trackingForm) {
+    trackingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('tracking-code').value;
+        const btn = trackingForm.querySelector('button');
+        const originalText = btn.innerText;
+
+        if (!code) return;
+
+        btn.innerText = 'Buscando...';
+        btn.style.opacity = '0.7';
+
+        // Simulação de busca
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.style.opacity = '1';
+            
+            // Atualizar ID no resultado
+            document.getElementById('order-id').innerText = code;
+            
+            // Mostrar resultado
+            trackingResult.style.display = 'block';
+            
+            // Scroll suave até o resultado
+            trackingResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 1500);
+    });
+}
+
+// LIGHTBOX (Modal de Imagem)
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeLightbox = document.querySelector('.close-lightbox');
+
+document.querySelectorAll('.project-img img, .portfolio-item img').forEach(img => {
+    img.addEventListener('click', () => {
+        if (lightbox) {
+            lightbox.style.display = "block";
+            lightboxImg.src = img.src;
+        }
+    });
+});
+
+if (closeLightbox) {
+    closeLightbox.addEventListener('click', () => {
+        lightbox.style.display = "none";
+    });
+}
+
+if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+            lightbox.style.display = "none";
+        }
+    });
+}
