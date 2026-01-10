@@ -7,7 +7,7 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
-body { background: var(--navy); color: var(--text); overflow-x: hidden; }
+html, body { background: var(--navy); color: var(--text); overflow-x: hidden; width: 100%; max-width: 100%; }
 .container { width: 90%; max-width: 1300px; margin: 0 auto; }
 
 /* NAVBAR */
@@ -23,7 +23,7 @@ body { background: var(--navy); color: var(--text); overflow-x: hidden; }
 .nav-track:hover { background: rgba(255, 215, 0, 0.1); border-color: var(--gold); }
 
 /* HERO */
-.hero-section { height: 100vh; display: flex; align-items: center; background: radial-gradient(circle at center, var(--accent), var(--navy)); }
+.hero-section { min-height: 100vh; display: flex; align-items: center; background: radial-gradient(circle at center, var(--accent), var(--navy)); position: relative; }
 .hero-tag { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-weight: 700; font-size: 0.8rem; margin-bottom: 20px; display: block; }
 .hero-content h1 { font-size: 3.2rem; line-height: 1.1; font-weight: 800; max-width: 900px; margin-bottom: 40px; }
 .hero-btns { display: flex; gap: 20px; }
@@ -207,6 +207,9 @@ details p { padding-bottom: 20px; color: #aaa; line-height: 1.6; }
 
 /* RESPONSIVIDADE (MOBILE) */
 @media (max-width: 900px) {
+    /* Fix para evitar scroll horizontal e bugs visuais */
+    section, main, header, footer { overflow-x: hidden; }
+
     .container { width: 90%; }
     
     /* Menu Mobile */
@@ -217,6 +220,7 @@ details p { padding-bottom: 20px; color: #aaa; line-height: 1.6; }
     .btn-nav-zap { width: 100%; text-align: center; margin-top: 20px; }
 
     /* Hero */
+    .hero-section { height: auto; padding-top: 120px; padding-bottom: 60px; text-align: center; }
     .hero-content h1 { font-size: 2.2rem; margin-bottom: 30px; }
     .hero-btns { flex-direction: column; }
     .btn-gold, .btn-glass { width: 100%; text-align: center; padding: 15px; }
@@ -253,6 +257,23 @@ details p { padding-bottom: 20px; color: #aaa; line-height: 1.6; }
     .timeline::before { width: 2px; height: 100%; left: 25px; top: 0; }
     .timeline-step { display: flex; text-align: left; align-items: center; gap: 20px; }
     .step-icon { margin: 0; }
+
+    /* Ajuste Vitrine Premium */
+    #vitrine-premium { padding: 50px 0 !important; }
+
+    /* GRID DE PRODUTOS MOBILE (2 COLUNAS) */
+    .product-grid, .full-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+    
+    /* Ajustes dos cards para caber em 2 colunas */
+    .project-img { height: 160px; } /* Altura menor para a foto */
+    .card-body, .project-info { padding: 12px !important; }
+    
+    /* Fontes menores */
+    .product-grid h3, .full-grid h3, .project-info h3 { font-size: 1rem !important; }
+    .product-grid p, .full-grid p { font-size: 0.85rem !important; }
+    
+    /* Botões empilhados e full width */
+    .btn-small-outline, .btn-small-filled { display: block; width: 100%; margin: 8px 0 0 0 !important; text-align: center; padding: 8px 0; font-size: 0.75rem; }
 }
 
 /* TRACKING PAGE */

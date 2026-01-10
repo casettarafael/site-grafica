@@ -432,4 +432,17 @@ if (promoModal) {
             promoModal.style.display = 'none';
         }
     });
+
+    // Botão de Copiar Cupom
+    const copyBtn = document.getElementById('copy-btn');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+            const code = document.getElementById('coupon-text').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalIcon = copyBtn.className;
+                copyBtn.className = "fas fa-check";
+                setTimeout(() => { copyBtn.className = originalIcon; }, 2000);
+            });
+        });
+    }
 }
