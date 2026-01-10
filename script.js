@@ -7,6 +7,8 @@ AOS.init({
 // Efeito Navbar ao Rolar
 window.addEventListener('scroll', () => {
     const nav = document.querySelector('#navbar');
+    const statusBarHeight = 35;
+    
     if (window.scrollY > 80) {
         nav.style.padding = '15px 0';
         nav.style.background = '#000814';
@@ -300,6 +302,111 @@ function playClickSound() {
 document.querySelectorAll('a, button, .project-card, .service-item, summary, .expert-card, .tab-btn').forEach(el => {
     el.addEventListener('mousedown', () => playClickSound());
 });
+
+// RIPPLE EFFECT (Efeito de Onda ao Clicar)
+function createRipple(e) {
+    const button = e.currentTarget;
+    
+    // Garante que o botão tenha posição relativa para o container absoluto funcionar
+    const computedStyle = window.getComputedStyle(button);
+    if (computedStyle.position === 'static') {
+        button.style.position = 'relative';
+    }
+
+    // Cria o container interno se não existir (para não cortar sombras externas do botão)
+    let container = button.querySelector('.ripple-container');
+    if (!container) {
+        container = document.createElement('span');
+        container.classList.add('ripple-container');
+        button.appendChild(container);
+    }
+
+    // Cria o elemento da onda
+    const circle = document.createElement('span');
+    const diameter = Math.max(button.clientWidth, button.clientHeight);
+    const radius = diameter / 2;
+
+    const rect = button.getBoundingClientRect();
+    circle.style.width = circle.style.height = `${diameter}px`;
+    circle.style.left = `${e.clientX - rect.left - radius}px`;
+    circle.style.top = `${e.clientY - rect.top - radius}px`;
+    circle.classList.add('ripple');
+
+    container.appendChild(circle);
+    
+    // Remove o elemento após a animação terminar
+    setTimeout(() => circle.remove(), 600);
+}
+
+// Aplica o efeito aos botões principais
+document.querySelectorAll('.btn-gold, .btn-glass, .btn-small-filled, .btn-small-outline, .tab-btn, .btn-nav-zap, button[type="submit"]').forEach(btn => {
+    btn.addEventListener('mousedown', createRipple);
+});
+
+// FAKE SALES NOTIFICATION SYSTEM
+const salesToast = document.getElementById('sales-toast');
+if (salesToast) {
+    const names = ['Ricardo M.', 'Ana P.', 'Carlos E.', 'Fernanda S.', 'João V.', 'Beatriz L.', 'Empresa TechSol', 'Studio Design'];
+    const products = [
+        { name: '500 Cartões de Visita', img: 'img/basica.jpg' },
+        { name: 'Kit Wind Banner', img: 'img/wind-banner.jpg' },
+        { name: '100 Sacolas TNT', img: 'img/sacola-tnt.jpg' },
+        { name: '50 Camisas DryFit', img: 'img/dryfit.jpg' },
+        { name: 'Brindes Corporativos', img: 'img/botton.jpg' }
+    ];
+    const locations = ['São Paulo, SP', 'Rio de Janeiro, RJ', 'Curitiba, PR', 'Belo Horizonte, MG', 'Campinas, SP'];
+
+    function showSaleToast() {
+        const randomName = names[Math.floor(Math.random() * names.length)];
+        const randomProduct = products[Math.floor(Math.random() * products.length)];
+        const randomLocation = locations[Math.floor(Math.random() * locations.length)];
+        const timeAgo = Math.floor(Math.random() * 10) + 1;
+
+        document.getElementById('toast-name').innerText = randomName;
+        document.getElementById('toast-product').innerText = randomProduct.name;
+        document.getElementById('toast-img-src').src = randomProduct.img;
+        salesToast.querySelector('small').innerText = `Há ${timeAgo} minutos • ${randomLocation}`;
+
+        salesToast.classList.add('show');
+        setTimeout(() => salesToast.classList.remove('show'), 5000); // Esconde após 5s
+    }
+
+    setInterval(showSaleToast, 15000); // Mostra a cada 15s (ajuste conforme necessário)
+}
+
+// BEFORE & AFTER SLIDER LOGIC
+const baContainer = document.querySelector('.ba-image-container');
+const baResize = document.querySelector('.resize-img');
+const baHandle = document.querySelector('.ba-handle');
+
+if (baContainer && baResize && baHandle) {
+    let isDragging = false;
+
+    const moveSlider = (x) => {
+        const containerRect = baContainer.getBoundingClientRect();
+        let posX = x - containerRect.left;
+
+        if (posX < 0) posX = 0;
+        if (posX > containerRect.width) posX = containerRect.width;
+
+        const percentage = (posX / containerRect.width) * 100;
+        
+        baResize.style.width = `${percentage}%`;
+        baHandle.style.left = `${percentage}%`;
+    };
+
+    // Mouse Events
+    baContainer.addEventListener('mousedown', () => isDragging = true);
+    window.addEventListener('mouseup', () => isDragging = false);
+    baContainer.addEventListener('mousemove', (e) => {
+        if (isDragging) moveSlider(e.clientX);
+    });
+
+    // Touch Events (Mobile)
+    baContainer.addEventListener('touchmove', (e) => {
+        moveSlider(e.touches[0].clientX);
+    });
+}
 
 // RASTREAMENTO DE PEDIDO
 const trackingForm = document.getElementById('tracking-form');

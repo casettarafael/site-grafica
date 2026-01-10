@@ -23,6 +23,12 @@
 </head>
 <body>
 
+    <!-- LIVE STATUS BAR -->
+    <div class="live-status-bar">
+        <span class="live-dot"></span>
+        <span class="status-text">Produção: <span style="color:#25D366;">ATIVA</span></span>
+    </div>
+
     <nav id="navbar">
         <div class="container nav-content">
             <div class="logo">CRIATIVA<span>VISUAL</span></div>
@@ -41,9 +47,16 @@
 
     <main>
     <section id="home" class="hero-section">
+        <!-- VIDEO BACKGROUND -->
+        <div class="hero-video-wrapper">
+            <video autoplay muted loop playsinline webkit-playsinline poster="https://cdn.pixabay.com/photo/2016/10/29/10/23/abstract-1780393_960_720.png">
+                <source src="https://cdn.pixabay.com/video/2020/04/18/36467-410667357_large.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
         <div class="container">
             <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
-                <div class="speed-badge pulse"><i class="fas fa-stopwatch"></i> Produção Flash 24h</div>
+                <div class="speed-badge pulse" style="border-color: #25D366; color: #25D366; box-shadow: 0 0 15px rgba(37, 211, 102, 0.3);"><i class="fas fa-bolt"></i> LOJA ABERTA 24H</div>
                 <span class="hero-tag">A Inteligência Gráfica de São Paulo</span>
                 <h1 class="typewriter-effect">Especialistas em embalagens personalizadas, brindes e comunicação visual, elevamos sua marca com soluções criativas, materiais de alta qualidade e envio rápido garantido.</h1>
                 <div class="hero-btns">
@@ -364,6 +377,29 @@
         </div>
     </section>
 
+    <!-- BEFORE & AFTER COMPARISON -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-header center-header" data-aos="fade-up">
+                <h2>Qualidade <span>Incomparável</span></h2>
+                <p>Arraste para ver a diferença da nossa tecnologia de impressão 4K.</p>
+            </div>
+            <div class="ba-slider" data-aos="zoom-in">
+                <div class="ba-image-container">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b79931256ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Impressão Criativa Visual" class="img-after">
+                    <div class="resize-img">
+                        <img src="https://images.unsplash.com/photo-1626785774573-4b79931256ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Impressão Comum" class="img-before">
+                    </div>
+                    <span class="ba-handle"><i class="fas fa-arrows-alt-h"></i></span>
+                </div>
+                <div class="ba-labels">
+                    <span>Gráfica Comum</span>
+                    <span>Padrão Criativa</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="servicos" class="services-catalog">
         <div class="container">
             <div class="section-header center-header" data-aos="fade-up">
@@ -619,6 +655,40 @@
             </div>
             <a href="#vitrine-premium" class="btn-gold" id="btn-use-promo">Usar Desconto Agora</a>
         </div>
+    </div>
+
+    <!-- SALES NOTIFICATION TOAST -->
+    <div id="sales-toast" class="sales-toast">
+        <div class="toast-img">
+            <img src="img/botton.jpg" id="toast-img-src" alt="Produto">
+        </div>
+        <div class="toast-info">
+            <p><strong id="toast-name">Ricardo M.</strong> acabou de comprar <span id="toast-product">1000 Bottons</span></p>
+            <small style="color: #666; font-size: 0.7rem;">Há 2 minutos • São Paulo, SP</small>
+        </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAV (APP STYLE) -->
+    <div class="mobile-bottom-nav">
+        <a href="#home" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="#vitrine-premium" class="nav-item">
+            <i class="fas fa-store"></i>
+            <span>Vitrine</span>
+        </a>
+        <a href="https://wa.me/5511999999999" class="nav-item nav-center-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="rastreio.html" class="nav-item">
+            <i class="fas fa-box-open"></i>
+            <span>Rastreio</span>
+        </a>
+        <a href="#contato" class="nav-item">
+            <i class="fas fa-envelope"></i>
+            <span>Orçar</span>
+        </a>
     </div>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
