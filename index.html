@@ -28,7 +28,7 @@
             <div class="logo">CRIATIVA<span>VISUAL</span></div>
             <div class="nav-menu">
                 <a href="#home">Home</a>
-                <a href="#sobre">Sobre</a>
+                <a href="sobre.html">Sobre</a>
                 <a href="#expertises">Expertises</a>
                 <a href="#portfolio">Portfólio</a>
                 <a href="#faq">FAQ</a>
@@ -73,7 +73,7 @@
             
             <!-- Swiper Container -->
             <div class="swiper mySwiper">
-                <div class="swiper-wrapper">
+                <div class="swiper-wrapper" style="padding-bottom: 30px;">
                     <div class="swiper-slide portfolio-item">
                         <img src="img/basica.jpg" alt="Camiseta Básica">
                         <div class="portfolio-overlay">
@@ -116,13 +116,170 @@
                             <span>Brindes</span>
                         </div>
                     </div>
+                    <div class="swiper-slide portfolio-item">
+                        <img src="img/pesca.jpg" alt="Camisa de Pesca">
+                        <div class="portfolio-overlay">
+                            <h5>Camisa de Pesca UV</h5>
+                            <span>Vestuário</span>
+                        </div>
+                    </div>
+                    <div class="swiper-slide portfolio-item">
+                        <img src="img/abada.jpg" alt="Abadá">
+                        <div class="portfolio-overlay">
+                            <h5>Abadá Personalizado</h5>
+                            <span>Vestuário</span>
+                        </div>
+                    </div>
+                    <div class="swiper-slide portfolio-item">
+                        <img src="img/alca-camiseta.jpg" alt="Sacola Alça Camiseta">
+                        <div class="portfolio-overlay">
+                            <h5>Sacola Alça Camiseta</h5>
+                            <span>Sacolas</span>
+                        </div>
+                    </div>
+                    <div class="swiper-slide portfolio-item">
+                        <img src="img/antena.jpg" alt="Capa Antena">
+                        <div class="portfolio-overlay">
+                            <h5>Capa para Antena</h5>
+                            <span>Comunicação Visual</span>
+                        </div>
+                    </div>
                 </div>
+                <!-- Add Pagination -->
+                <div class="swiper-pagination"></div>
+                <!-- Add Arrows -->
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                
                 <div class="swiper-pagination"></div>
                 <div class="swiper-button-next"></div>
                 <div class="swiper-button-prev"></div>
             </div>
             <div class="center-btn">
                 <a href="portfolio.html" class="btn-gold-outline">Ver Portfólio Completo</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="destaques" class="featured-grid-section" style="padding-bottom: 80px;">
+        <div class="container">
+            <div class="section-header center-header" data-aos="fade-up">
+                <h2>Produtos em <span>Evidência</span></h2>
+                <p>Soluções que estão transformando o mercado.</p>
+            </div>
+            
+            <div class="portfolio-tabs" style="justify-content: center; margin-bottom: 40px;" data-aos="fade-up">
+                <button class="tab-btn active">Todos</button>
+                <button class="tab-btn">Vestuário</button>
+                <button class="tab-btn">Sacolas</button>
+                <button class="tab-btn">Comunicação Visual</button>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;">
+                <div class="project-card" data-aos="fade-up">
+                    <div class="project-img" style="height: 250px; overflow: hidden; border-radius: 10px; margin-bottom: 15px;">
+                        <img src="img/pesca.jpg" alt="Camisa de Pesca" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 0 20px 20px;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Camisa de Pesca UV</h3>
+                        <span style="color: var(--gold); font-weight: 600; font-size: 0.9rem; display: block;">Vestuário</span>
+                        <a href="javascript:void(0)" class="btn-small-outline open-lightbox-btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-img" style="height: 250px; overflow: hidden; border-radius: 10px; margin-bottom: 15px;">
+                        <img src="img/abada.jpg" alt="Abadá" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 0 20px 20px;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Abadá Personalizado</h3>
+                        <span style="color: var(--gold); font-weight: 600; font-size: 0.9rem; display: block;">Vestuário</span>
+                        <a href="javascript:void(0)" class="btn-small-outline open-lightbox-btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-img" style="height: 250px; overflow: hidden; border-radius: 10px; margin-bottom: 15px;">
+                        <img src="img/alca-camiseta.jpg" alt="Sacola Alça Camiseta" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 0 20px 20px;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Sacola Alça Camiseta</h3>
+                        <span style="color: var(--gold); font-weight: 600; font-size: 0.9rem; display: block;">Sacolas</span>
+                        <a href="javascript:void(0)" class="btn-small-outline open-lightbox-btn">Ver Detalhes</a>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-img" style="height: 250px; overflow: hidden; border-radius: 10px; margin-bottom: 15px;">
+                        <img src="img/antena.jpg" alt="Capa Antena" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 0 20px 20px;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Capa para Antena</h3>
+                        <span style="color: var(--gold); font-weight: 600; font-size: 0.9rem; display: block;">Comunicação Visual</span>
+                        <a href="javascript:void(0)" class="btn-small-outline open-lightbox-btn">Ver Detalhes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vitrine-premium" style="padding: 80px 0; background: #111111; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); box-shadow: inset 0 0 50px rgba(0,0,0,0.5);">
+        <div class="container">
+            <div class="section-header center-header" data-aos="fade-up">
+                <h2>Vitrine <span>Premium</span></h2>
+                <p>Os itens mais desejados pelas grandes marcas.</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px;">
+                <div class="project-card" data-aos="fade-up">
+                    <div class="project-img" style="height: 250px; overflow: hidden; border-radius: 10px; margin-bottom: 15px; position: relative;">
+                        <span class="product-badge">Mais Vendido</span>
+                        <img src="img/botton.jpg" alt="Bottons" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 0 20px 20px;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Bottons Especiais</h3>
+                        <span style="color: var(--gold); font-weight: 600; font-size: 0.9rem; display: block;">Brindes</span>
+                        <p style="font-size: 1.3rem; font-weight: 800; color: white; margin: 10px 0;">R$ 2,50 <small style="font-size: 0.8rem; font-weight: 400; color: #888;">/unid</small></p>
+                        <a href="javascript:void(0)" class="btn-small-outline open-lightbox-btn">Ver Detalhes</a>
+                        <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20comprar%20o%20item:%20Bottons%20Especiais%20da%20Vitrine%20Premium." target="_blank" class="btn-small-filled">Comprar Agora</a>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-img" style="height: 250px; overflow: hidden; border-radius: 10px; margin-bottom: 15px; position: relative;">
+                        <span class="product-badge" style="background: #fff;">Novo</span>
+                        <img src="img/cama-pet.jpg" alt="Cama Pet" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 0 20px 20px;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Cama Pet Personalizada</h3>
+                        <span style="color: var(--gold); font-weight: 600; font-size: 0.9rem; display: block;">Brindes</span>
+                        <p style="font-size: 1.3rem; font-weight: 800; color: white; margin: 10px 0;">R$ 89,90 <small style="font-size: 0.8rem; font-weight: 400; color: #888;">/unid</small></p>
+                        <a href="javascript:void(0)" class="btn-small-outline open-lightbox-btn">Ver Detalhes</a>
+                        <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20comprar%20o%20item:%20Cama%20Pet%20Personalizada%20da%20Vitrine%20Premium." target="_blank" class="btn-small-filled">Comprar Agora</a>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-img" style="height: 250px; overflow: hidden; border-radius: 10px; margin-bottom: 15px; position: relative;">
+                        <span class="product-badge">Promoção</span>
+                        <img src="img/wind-banner.jpg" alt="Wind Banner" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 0 20px 20px;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Wind Banner Kit</h3>
+                        <span style="color: var(--gold); font-weight: 600; font-size: 0.9rem; display: block;">Comunicação Visual</span>
+                        <p style="font-size: 1.3rem; font-weight: 800; color: white; margin: 10px 0;">R$ 249,00 <small style="font-size: 0.8rem; font-weight: 400; color: #888;">/kit</small></p>
+                        <a href="javascript:void(0)" class="btn-small-outline open-lightbox-btn">Ver Detalhes</a>
+                        <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20comprar%20o%20item:%20Wind%20Banner%20Kit%20da%20Vitrine%20Premium." target="_blank" class="btn-small-filled">Comprar Agora</a>
+                    </div>
+                </div>
+                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-img" style="height: 250px; overflow: hidden; border-radius: 10px; margin-bottom: 15px; position: relative;">
+                        <span class="product-badge">Premium</span>
+                        <img src="img/sacola-tnt.jpg" alt="Sacola TNT" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 0 20px 20px;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Sacola TNT Metalizada</h3>
+                        <span style="color: var(--gold); font-weight: 600; font-size: 0.9rem; display: block;">Sacolas</span>
+                        <p style="font-size: 1.3rem; font-weight: 800; color: white; margin: 10px 0;">R$ 5,90 <small style="font-size: 0.8rem; font-weight: 400; color: #888;">/unid</small></p>
+                        <a href="javascript:void(0)" class="btn-small-outline open-lightbox-btn">Ver Detalhes</a>
+                        <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20comprar%20o%20item:%20Sacola%20TNT%20Metalizada%20da%20Vitrine%20Premium." target="_blank" class="btn-small-filled">Comprar Agora</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -145,7 +302,7 @@
                     <li><i class="fas fa-check-circle"></i> Parque gráfico próprio em São Paulo</li>
                     <li><i class="fas fa-check-circle"></i> Sustentabilidade e materiais eco-friendly</li>
                 </ul>
-                <a href="#contato" class="btn-text">Conheça nossa história <i class="fas fa-arrow-right"></i></a>
+                <a href="sobre.html" class="btn-text">Conheça nossa história <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -352,32 +509,54 @@
     <!-- Lightbox Modal -->
     <div id="lightbox" class="lightbox">
         <span class="close-lightbox">&times;</span>
+        <a class="lightbox-prev">&#10094;</a>
+        <a class="lightbox-next">&#10095;</a>
         <img class="lightbox-content" id="lightbox-img">
+        <div id="lightbox-caption"></div>
     </div>
 
     <footer class="main-footer">
         <div class="container footer-content">
-            <div class="footer-left">
+            <div class="footer-col">
                 <div class="logo">CRIATIVA<span>VISUAL</span></div>
                 <p>Elevando marcas através de soluções gráficas inteligentes e tecnologia de ponta.</p>
                 <div class="social-links">
                     <a href="https://instagram.com/criativavisual" target="_blank"><i class="fab fa-instagram"></i></a>
                     <a href="https://facebook.com/criativavisual" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
                 </div>
             </div>
-            <div class="footer-right">
-                <h4>Conecte-se conosco</h4>
+            <div class="footer-col">
+                <h4>Links Úteis</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="portfolio.html">Portfólio</a></li>
+                    <li><a href="rastreio.html">Rastrear Pedido</a></li>
+                    <li><a href="#contato">Solicitar Orçamento</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Serviços</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Embalagens Premium</a></li>
+                    <li><a href="#">Comunicação Visual</a></li>
+                    <li><a href="#">Brindes Corporativos</a></li>
+                    <li><a href="#">Impressão Digital</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Atendimento</h4>
                 <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
                 <p><i class="fas fa-envelope"></i> comercial@criativavisual.com.br</p>
                 <p><i class="fas fa-map-marker-alt"></i> São Paulo - SP | Atendimento em todo Brasil</p>
-                <p><a href="rastreio.html" style="color: var(--gold); text-decoration: none; font-weight: 700; margin-top: 10px; display: inline-block;"><i class="fas fa-box-open"></i> Rastrear Meus Pedidos</a></p>
                 
-                <div class="newsletter-form">
-                    <p>Receba ofertas exclusivas:</p>
-                    <form action="#">
-                        <input type="email" placeholder="Seu melhor e-mail" required>
-                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
-                    </form>
+                <h4 style="margin-top: 25px;">Pagamento</h4>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-pix"></i>
+                    <i class="fas fa-barcode"></i>
                 </div>
             </div>
         </div>

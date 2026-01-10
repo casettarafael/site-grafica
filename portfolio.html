@@ -18,7 +18,7 @@
             <div class="logo">CRIATIVA<span>VISUAL</span></div>
             <div class="nav-menu">
                 <a href="index.html">Home</a>
-                <a href="index.html#sobre">Sobre</a>
+                <a href="sobre.html">Sobre</a>
                 <a href="index.html#expertises">Expertises</a>
                 <a href="portfolio.html" style="color: var(--gold);">Portfólio</a>
                 <a href="index.html#faq">FAQ</a>
@@ -178,20 +178,47 @@
 
     <footer class="main-footer">
         <div class="container footer-content">
-            <div class="footer-left">
+            <div class="footer-col">
                 <div class="logo">CRIATIVA<span>VISUAL</span></div>
                 <p>Elevando marcas através de soluções gráficas inteligentes e tecnologia de ponta.</p>
                 <div class="social-links">
                     <a href="https://instagram.com/criativavisual" target="_blank"><i class="fab fa-instagram"></i></a>
                     <a href="https://facebook.com/criativavisual" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
                 </div>
             </div>
-            <div class="footer-right">
-                <h4>Conecte-se conosco</h4>
+            <div class="footer-col">
+                <h4>Links Úteis</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="portfolio.html">Portfólio</a></li>
+                    <li><a href="rastreio.html">Rastrear Pedido</a></li>
+                    <li><a href="index.html#contato">Solicitar Orçamento</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Serviços</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Embalagens Premium</a></li>
+                    <li><a href="#">Comunicação Visual</a></li>
+                    <li><a href="#">Brindes Corporativos</a></li>
+                    <li><a href="#">Impressão Digital</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Atendimento</h4>
                 <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
                 <p><i class="fas fa-envelope"></i> comercial@criativavisual.com.br</p>
                 <p><i class="fas fa-map-marker-alt"></i> São Paulo - SP | Atendimento em todo Brasil</p>
-                <p><a href="rastreio.html" style="color: var(--gold); text-decoration: none; font-weight: 700; margin-top: 10px; display: inline-block;"><i class="fas fa-box-open"></i> Rastrear Meus Pedidos</a></p>
+                
+                <h4 style="margin-top: 25px;">Pagamento</h4>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-pix"></i>
+                    <i class="fas fa-barcode"></i>
+                </div>
             </div>
         </div>
         <div class="footer-bottom">
@@ -207,7 +234,10 @@
     <!-- Lightbox Modal -->
     <div id="lightbox" class="lightbox">
         <span class="close-lightbox">&times;</span>
+        <a class="lightbox-prev">&#10094;</a>
+        <a class="lightbox-next">&#10095;</a>
         <img class="lightbox-content" id="lightbox-img">
+        <div id="lightbox-caption"></div>
     </div>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

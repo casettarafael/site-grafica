@@ -244,15 +244,94 @@ if (trackingForm) {
 // LIGHTBOX (Modal de Imagem)
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
 const closeLightbox = document.querySelector('.close-lightbox');
+const lightboxPrev = document.querySelector('.lightbox-prev');
+const lightboxNext = document.querySelector('.lightbox-next');
 
-document.querySelectorAll('.project-img img, .portfolio-item img').forEach(img => {
+// Array com todas as imagens da galeria para navegação
+const galleryImages = document.querySelectorAll('.project-img img, .portfolio-item img');
+let currentImageIndex = 0;
+
+function openLightbox(index) {
+    if (!lightbox) return;
+    
+    // Loop infinito (vai para o último se for < 0, vai para o primeiro se passar do total)
+    if (index >= galleryImages.length) index = 0;
+    if (index < 0) index = galleryImages.length - 1;
+    
+    currentImageIndex = index;
+    const img = galleryImages[currentImageIndex];
+    
+    lightbox.style.display = "block";
+    lightboxImg.src = img.src;
+    
+    // Lógica para pegar o nome do produto
+    if (lightboxCaption) {
+        let title = "";
+        // Tenta achar h3 no card de projeto (Grid)
+        const card = img.closest('.project-card');
+        if (card) {
+            const h3 = card.querySelector('h3');
+            if (h3) title = h3.innerText;
+        }
+        // Tenta achar h5 no item do portfólio (Carrossel)
+        const item = img.closest('.portfolio-item');
+        if (item) {
+            const h5 = item.querySelector('h5');
+            if (h5) title = h5.innerText;
+        }
+        // Fallback para o alt da imagem
+        if (!title) title = img.alt;
+        
+        lightboxCaption.innerText = title;
+    }
+}
+
+// Eventos nas imagens
+galleryImages.forEach((img, index) => {
     img.addEventListener('click', () => {
-        if (lightbox) {
-            lightbox.style.display = "block";
-            lightboxImg.src = img.src;
+        openLightbox(index);
+    });
+});
+
+// Abrir Lightbox pelo botão "Ver Detalhes"
+document.querySelectorAll('.open-lightbox-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const card = btn.closest('.project-card');
+        const img = card ? card.querySelector('img') : null;
+        
+        if (img) {
+            // Encontrar o índice desta imagem na coleção galleryImages
+            const index = Array.from(galleryImages).indexOf(img);
+            if (index !== -1) {
+                openLightbox(index);
+            }
         }
     });
+});
+
+// Navegação pelas setas
+if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', () => {
+        openLightbox(currentImageIndex - 1);
+    });
+}
+
+if (lightboxNext) {
+    lightboxNext.addEventListener('click', () => {
+        openLightbox(currentImageIndex + 1);
+    });
+}
+
+// Navegação pelo teclado
+document.addEventListener('keydown', (e) => {
+    if (lightbox.style.display === "block") {
+        if (e.key === "ArrowLeft") openLightbox(currentImageIndex - 1);
+        if (e.key === "ArrowRight") openLightbox(currentImageIndex + 1);
+        if (e.key === "Escape") lightbox.style.display = "none";
+    }
 });
 
 if (closeLightbox) {
