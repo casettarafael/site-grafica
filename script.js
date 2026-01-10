@@ -16,6 +16,13 @@ window.addEventListener('scroll', () => {
         nav.style.background = 'rgba(0, 8, 20, 0.9)';
         nav.style.borderBottom = 'none';
     }
+
+    // Back to Top Button
+    const backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+        if (window.scrollY > 300) backToTopBtn.style.display = 'flex';
+        else backToTopBtn.style.display = 'none';
+    }
 });
 
 // Scroll Suave Inteligente
@@ -31,6 +38,14 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+// Ação do Botão Voltar ao Topo
+const backToTopBtn = document.getElementById('back-to-top');
+if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
 
 // MENU MOBILE
 const menuBtn = document.querySelector('.mobile-menu-btn');
@@ -209,6 +224,12 @@ tiltCards.forEach(card => {
         const rotateX = ((y - centerY) / centerY) * -5; // Max rotation deg
         const rotateY = ((x - centerX) / centerX) * 5;
 
+        // Glare Position
+        const mouseX = (x / rect.width) * 100;
+        const mouseY = (y / rect.height) * 100;
+        card.style.setProperty('--mouse-x', `${mouseX}%`);
+        card.style.setProperty('--mouse-y', `${mouseY}%`);
+
         card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
     });
 
@@ -249,6 +270,36 @@ if (dropArea && fileInput) {
         }
     });
 }
+
+// UI SOUND FX (Efeito Sonoro Sutil)
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playClickSound() {
+    // Retoma o contexto de áudio se estiver suspenso (política de navegadores)
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    
+    // Configuração do som (Click digital suave)
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.1);
+    
+    gainNode.gain.setValueAtTime(0.02, audioCtx.currentTime); // Volume baixo (2%)
+    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+    
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + 0.1);
+}
+
+// Adicionar som aos elementos interativos
+document.querySelectorAll('a, button, .project-card, .service-item, summary, .expert-card, .tab-btn').forEach(el => {
+    el.addEventListener('mousedown', () => playClickSound());
+});
 
 // RASTREAMENTO DE PEDIDO
 const trackingForm = document.getElementById('tracking-form');
@@ -445,4 +496,39 @@ if (promoModal) {
             });
         });
     }
+}
+
+// TYPEWRITER EFFECT (Título Principal)
+const typeWriterElement = document.querySelector('.typewriter-effect');
+if (typeWriterElement) {
+    const text = typeWriterElement.innerText;
+    typeWriterElement.innerText = ''; // Limpa o texto inicial
+    
+    let i = 0;
+    const speed = 25; // Velocidade em ms (quanto menor, mais rápido)
+
+    function typeWriter() {
+        if (i < text.length) {
+            typeWriterElement.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+
+    // Inicia após um pequeno delay para não conflitar com a animação de entrada (AOS)
+    setTimeout(typeWriter, 1000);
+}
+
+// SCROLL DOWN INDICATOR ACTION
+const scrollDownIndicator = document.querySelector('.scroll-down');
+if (scrollDownIndicator) {
+    scrollDownIndicator.addEventListener('click', () => {
+        // Rola para a próxima seção (Metrics Bar)
+        const nextSection = document.querySelector('.metrics-bar');
+        if (nextSection) {
+            const offset = 80; // Altura do Navbar
+            const top = nextSection.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+        }
+    });
 }
