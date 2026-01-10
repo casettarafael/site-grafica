@@ -51,6 +51,36 @@ if (menuBtn) {
     });
 }
 
+// COUNTDOWN TIMER (Oferta Vitrine)
+const countdowns = document.querySelectorAll('.offer-countdown');
+if (countdowns.length > 0) {
+    countdowns.forEach(el => {
+        // Define o prazo para 5 horas a partir de agora (Simulação)
+        const deadline = new Date();
+        deadline.setHours(deadline.getHours() + 5);
+
+        const updateTimer = () => {
+            const now = new Date().getTime();
+            const distance = deadline - now;
+
+            if (distance < 0) {
+                el.innerHTML = "<i class='fas fa-times-circle'></i> Oferta Encerrada";
+                return;
+            }
+
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            const span = el.querySelector('span');
+            if (span) span.innerText = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        };
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    });
+}
+
 // Fechar menu ao clicar em link
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
@@ -356,6 +386,50 @@ if (lightbox) {
     lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) {
             lightbox.style.display = "none";
+        }
+    });
+}
+
+// PROMO POPUP (Desconto Primeira Compra)
+const promoModal = document.getElementById('promo-modal');
+const closePromo = document.querySelector('.close-promo');
+const btnUsePromo = document.getElementById('btn-use-promo');
+
+if (promoModal) {
+    // Mostrar após 5 segundos
+    setTimeout(() => {
+        // Verifica se já foi exibido nesta sessão para não ser intrusivo
+        if (!sessionStorage.getItem('promoShown')) {
+            promoModal.style.display = 'flex';
+            sessionStorage.setItem('promoShown', 'true');
+        }
+    }, 5000);
+
+    if (closePromo) {
+        closePromo.addEventListener('click', () => {
+            promoModal.style.display = 'none';
+        });
+    }
+
+    if (btnUsePromo) {
+        btnUsePromo.addEventListener('click', () => {
+            promoModal.style.display = 'none';
+            
+            // Efeito de Confete
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#FFD700', '#ffffff', '#000000'] // Cores do tema (Dourado, Branco, Preto)
+                });
+            }
+        });
+    }
+
+    window.addEventListener('click', (e) => {
+        if (e.target === promoModal) {
+            promoModal.style.display = 'none';
         }
     });
 }

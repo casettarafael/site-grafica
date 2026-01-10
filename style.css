@@ -308,3 +308,18 @@ details p { padding-bottom: 20px; color: #aaa; line-height: 1.6; }
 .promo-tag { background: var(--gold); color: #000; padding: 4px 10px; border-radius: 4px; font-weight: 800; font-size: 0.75rem; letter-spacing: 1px; }
 .promo-content h3 { font-size: 1.1rem; margin: 0; color: white; font-weight: 600; }
 .promo-content .btn-small-filled { margin: 0; padding: 8px 25px; font-size: 0.8rem; animation: none; }
+
+/* COUNTDOWN TIMER */
+.offer-countdown { color: #ff4757; font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.offer-countdown span { background: rgba(255, 71, 87, 0.1); padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(255, 71, 87, 0.3); font-family: monospace; font-size: 1rem; }
+
+/* PROMO MODAL POPUP */
+.promo-modal { display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); backdrop-filter: blur(5px); align-items: center; justify-content: center; animation: fadeIn 0.5s; }
+.promo-modal-content { background: linear-gradient(135deg, #000814 0%, #001d3d 100%); border: 1px solid var(--gold); padding: 40px; border-radius: 20px; text-align: center; max-width: 500px; width: 90%; position: relative; box-shadow: 0 0 50px rgba(255, 215, 0, 0.2); }
+.close-promo { position: absolute; top: 15px; right: 20px; color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.close-promo:hover { color: var(--gold); }
+.promo-header i { font-size: 3rem; color: var(--gold); margin-bottom: 15px; animation: pulse-gold 2s infinite; }
+.promo-header h2 { font-size: 2rem; margin-bottom: 15px; color: white; }
+.promo-modal-content p { color: #ccc; margin-bottom: 25px; font-size: 1.1rem; line-height: 1.6; }
+.promo-modal-content strong { color: var(--gold); }
+.promo-code { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; border: 1px dashed var(--gold); margin-bottom: 25px; font-size: 1.2rem; color: white; }

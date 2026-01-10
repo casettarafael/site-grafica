@@ -135,6 +135,9 @@
                         <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Wind Banner Kit</h3>
                         <span style="color: var(--gold); font-weight: 600; font-size: 0.9rem; display: block;">Comunicação Visual</span>
                         <p style="font-size: 1.3rem; font-weight: 800; color: white; margin: 10px 0;">R$ 249,00 <small style="font-size: 0.8rem; font-weight: 400; color: #888;">/kit</small></p>
+                        <div class="offer-countdown">
+                            <i class="fas fa-stopwatch"></i> Termina em: <span>05:00:00</span>
+                        </div>
                         <a href="javascript:void(0)" class="btn-small-outline open-lightbox-btn">Ver Detalhes</a>
                         <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20comprar%20o%20item:%20Wind%20Banner%20Kit%20da%20Vitrine%20Premium." target="_blank" class="btn-small-filled">Comprar Agora</a>
                     </div>
@@ -598,8 +601,25 @@
         <span class="tooltip-zap">Orçamento Online</span>
     </a>
 
+    <!-- Promo Modal -->
+    <div id="promo-modal" class="promo-modal">
+        <div class="promo-modal-content">
+            <span class="close-promo">&times;</span>
+            <div class="promo-header">
+                <i class="fas fa-gift"></i>
+                <h2>Presente Exclusivo!</h2>
+            </div>
+            <p>Ganhe <strong>10% DE DESCONTO</strong> na sua primeira compra em nossa Vitrine Premium.</p>
+            <div class="promo-code">
+                <span>CUPOM:</span> <strong style="letter-spacing: 2px;">BEMVINDO10</strong>
+            </div>
+            <a href="#vitrine-premium" class="btn-gold" id="btn-use-promo">Usar Desconto Agora</a>
+        </div>
+    </div>
+
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
