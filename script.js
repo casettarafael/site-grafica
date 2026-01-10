@@ -88,6 +88,18 @@ const swiper = new Swiper(".mySwiper", {
     },
 });
 
+// PROMO BANNER SWIPER
+const promoSwiper = new Swiper(".promoSwiper", {
+    slidesPerView: 1,
+    loop: true,
+    autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+    },
+    effect: "fade",
+    fadeEffect: { crossFade: true },
+});
+
 // FAQ INTERATIVO (Fecha um ao abrir outro)
 const details = document.querySelectorAll("details");
 details.forEach((targetDetail) => {
