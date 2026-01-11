@@ -605,27 +605,6 @@ if (promoModal) {
     }
 }
 
-// TYPEWRITER EFFECT (Título Principal)
-const typeWriterElement = document.querySelector('.typewriter-effect');
-if (typeWriterElement) {
-    const text = typeWriterElement.innerText;
-    typeWriterElement.innerText = ''; // Limpa o texto inicial
-    
-    let i = 0;
-    const speed = 25; // Velocidade em ms (quanto menor, mais rápido)
-
-    function typeWriter() {
-        if (i < text.length) {
-            typeWriterElement.innerHTML += text.charAt(i);
-            i++;
-            setTimeout(typeWriter, speed);
-        }
-    }
-
-    // Inicia após um pequeno delay para não conflitar com a animação de entrada (AOS)
-    setTimeout(typeWriter, 1000);
-}
-
 // SCROLL DOWN INDICATOR ACTION
 const scrollDownIndicator = document.querySelector('.scroll-down');
 if (scrollDownIndicator) {
@@ -638,4 +617,19 @@ if (scrollDownIndicator) {
             window.scrollTo({ top: top, behavior: 'smooth' });
         }
     });
+}
+
+// RAIN EFFECT GENERATOR
+const rainContainer = document.querySelector('.rain-container');
+if (rainContainer) {
+    const dropCount = 80; // Quantidade de gotas
+    for (let i = 0; i < dropCount; i++) {
+        const drop = document.createElement('div');
+        drop.classList.add('rain-drop');
+        drop.style.left = `${Math.random() * 100}%`;
+        drop.style.animationDuration = `${Math.random() * 1 + 0.5}s`; // Entre 0.5s e 1.5s
+        drop.style.animationDelay = `${Math.random() * 2}s`;
+        drop.style.opacity = Math.random() * 0.3 + 0.1; // Opacidade variável
+        rainContainer.appendChild(drop);
+    }
 }
